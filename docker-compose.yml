@@ -1,0 +1,17 @@
+services:
+  edu-rag-assistant:
+    build: .
+    container_name: edu-rag-assistant
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+      - ./data/course_material:/app/course_material:ro
+      - ./data/vector_index:/app/vector_index
+      - ./data/hf_cache:/app/hf_cache
+    environment:
+      - HF_HOME=/app/hf_cache
+      - TRANSFORMERS_CACHE=/app/hf_cache
+      - MISTRAL_MODEL_PATH=/app/hf_cache/mistral_local
+      - HUGGINGFACE_HUB_TOKEN=${HUGGINGFACE_HUB_TOKEN}

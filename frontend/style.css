@@ -1,0 +1,180 @@
+/* === Desktop layout === */
+@media (min-width: 801px) {
+  body {
+    background: url("logominjust.jpg") no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  .container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    width: 480px;
+    border-radius: 0 0 0 15px;
+    box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* === Base (shared) === */
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.title-line h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #003366;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.title-logo {
+  height: 45px;
+  width: auto;
+  border-radius: 5px;
+}
+
+h2 {
+  font-size: 20px;
+  color: #003366;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #005eb8;
+  color: white;
+  padding: 10px 16px;
+  font-size: 15px;
+  border: none;
+  border-radius: 4px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+button:hover {
+  background-color: #004a94;
+}
+
+#answer, #sources {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.pdf-link {
+  color: #003366;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.pdf-link:hover {
+  color: #0055aa;
+  text-decoration: underline;
+  background-color: #eef2f7;
+}
+
+#qrcode-wrapper {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#qrcode {
+  width: 200px;
+  height: 200px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  margin: 20px auto 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#qrcode canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* === Scrollbar (desktop only) === */
+@media (min-width: 801px) {
+  .container::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .container::-webkit-scrollbar-thumb {
+    background-color: #005eb8;
+    border-radius: 3px;
+  }
+
+  .container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* === Mobile layout (no background image at all) === */
+@media (max-width: 800px) {
+  body {
+    background: #ffffff none !important; /* фон убран и не грузится */
+  }
+
+  .container {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .title-line {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title-logo {
+    margin-top: 10px;
+  }
+
+  textarea {
+    height: 140px;
+  }
+}
