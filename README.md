@@ -1,4 +1,4 @@
-# Edu RAG Assistant Docker
+# RAG Assistant Docker
 
 Applied AI prototype of an educational assistant based on retrieval-augmented generation.
 
